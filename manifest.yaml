@@ -1,0 +1,13 @@
+name: worker-audiveris
+version: 0.1.0
+type: worker
+description: "Arbeitspferd Audiveris: Notenerkennung (OMR) aus Scans und Fotos nach MusicXML, Audiveris 5.11.0 mit eingebautem Java (nur Apple Silicon)"
+requires:
+  aibos: ">=0.7,<0.8"
+worker:
+  kind: script
+  setup: worker/setup.sh
+  remove: worker/remove.sh
+  programs: [audiveris]
+  check: audiveris -batch -version
+license: Apache-2.0
